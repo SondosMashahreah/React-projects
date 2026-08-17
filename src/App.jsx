@@ -1,18 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddTaskForm from "./components/AddTaskForm";
 import TaskList from "./components/TaskList";
+import Header from "./components/Header";
 import "./App.css";
 
 function App() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => {
+    const savedTasks = localStorage.getItem("tasks");
 
-function addTask(title, description) {
-const newTask = {
-  id: Date.now(),
-  title: title,
-  description: description,
-  completed: false,
-};
+    return savedTasks ? JSON.parse(savedTasks) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
+
+  function addTask(title, description) {
+    const newTask = {
+      id: Date.now(),
+      title: title,
+      description: description,
+      completed: false,
+    };
 
     setTasks((currentTasks) => [...currentTasks, newTask]);
   }
@@ -33,20 +42,25 @@ const newTask = {
     );
   }
 
+  function resetTasks() {
+  setTasks([]);
+}
+
   return (
-    <main className="app">
-      <div className="todo-card">
-        <h1>My Tasks</h1>
+<main className="app">
+  <div className="todo-container">
+<Header tasks={tasks} onReset={resetTasks} />
+    <div className="todo-content">
+      <AddTaskForm onAdd={addTask} />
 
-        <AddTaskForm onAdd={addTask} />
-
-        <TaskList
-          tasks={tasks}
-          onToggle={toggleTask}
-          onDelete={deleteTask}
-        />
-      </div>
-    </main>
+      <TaskList
+        tasks={tasks}
+        onToggle={toggleTask}
+        onDelete={deleteTask}
+      />
+    </div>
+  </div>
+</main>
   );
 }
 
