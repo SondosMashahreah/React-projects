@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Header({ tasks, onReset }) {
+function Header({ tasks, onReset, view, setView, onOpenModal }) {
   const [isOpen, setIsOpen] = useState(false);
 
   function handleReset() {
@@ -8,15 +8,21 @@ function Header({ tasks, onReset }) {
       window.alert("There is no task to delete.");
       return;
     }
-
-    const confirmed = window.confirm(
-      "Are you sure you want to delete all tasks?"
-    );
-
+    const confirmed = window.confirm("Are you sure you want to delete all tasks?");
     if (confirmed) {
       onReset();
       setIsOpen(false);
     }
+  }
+
+  function handleCalendar() {
+    setView(view === "list" ? "calendar" : "list");
+    setIsOpen(false);
+  }
+
+  function handleAddTask() {
+    onOpenModal();
+    setIsOpen(false);
   }
 
   return (
@@ -34,13 +40,11 @@ function Header({ tasks, onReset }) {
 
         {isOpen && (
           <div className="dropdown">
-            <button onClick={handleReset}>
-              Reset Database
+            <button onClick={handleAddTask}>+ Add Task</button>
+            <button onClick={handleCalendar}>
+              {view === "list" ? "Calendar" : "List"}
             </button>
-
-            <button>
-              Calendar
-            </button>
+            <button onClick={handleReset}>Reset Database</button>
           </div>
         )}
       </div>
