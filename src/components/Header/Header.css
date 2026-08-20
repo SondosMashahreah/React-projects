@@ -100,3 +100,34 @@
   background: #f7f2ef;
   color: #a97c69;
 }
+
+.dropdown button,
+.dropdown a {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+
+  padding: 10px 12px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+  color: #4a4541;
+
+  text-align: left;
+
+  font-family: inherit;
+  font-size: 13px;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.dropdown button:hover,
+.dropdown a:hover {
+  background: #f7f2ef;
+  color: #a97c69;
+}

@@ -1,28 +1,30 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useTasks } from "../../context/TaskContext";
 
-function Header({ tasks, onReset, view, setView, onOpenModal }) {
+function Header({ onOpenModal }) {
   const [isOpen, setIsOpen] = useState(false);
+
+  const { tasks, resetTasks } = useTasks();
+
+  const location = useLocation();
+
+  const isCalendar = location.pathname === "/calendar";
 
   function handleReset() {
     if (tasks.length === 0) {
       window.alert("There is no task to delete.");
       return;
     }
-    const confirmed = window.confirm("Are you sure you want to delete all tasks?");
+
+    const confirmed = window.confirm(
+      "Are you sure you want to delete all tasks?"
+    );
+
     if (confirmed) {
-      onReset();
+      resetTasks();
       setIsOpen(false);
     }
-  }
-
-  function handleCalendar() {
-    setView(view === "list" ? "calendar" : "list");
-    setIsOpen(false);
-  }
-
-  function handleAddTask() {
-    onOpenModal();
-    setIsOpen(false);
   }
 
   return (
@@ -38,15 +40,23 @@ function Header({ tasks, onReset, view, setView, onOpenModal }) {
           ⋮
         </button>
 
-        {isOpen && (
-          <div className="dropdown">
-            <button onClick={handleAddTask}>+ Add Task</button>
-            <button onClick={handleCalendar}>
-              {view === "list" ? "Calendar" : "List"}
-            </button>
-            <button onClick={handleReset}>Reset Database</button>
-          </div>
-        )}
+{isOpen && (
+  <div className="dropdown">
+    {isCalendar ? (
+      <Link to="/todos" onClick={() => setIsOpen(false)}>
+        List
+      </Link>
+    ) : (
+      <Link to="/calendar" onClick={() => setIsOpen(false)}>
+        Calendar
+      </Link>
+    )}
+
+    <button onClick={handleReset}>
+      Reset Database
+    </button>
+  </div>
+)}
       </div>
     </header>
   );
